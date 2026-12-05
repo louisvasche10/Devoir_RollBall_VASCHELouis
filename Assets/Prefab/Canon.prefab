@@ -128,4 +128,3 @@ MonoBehaviour:
   canonBallPrefab: {fileID: 0}
   canonBallSpawnPoint: {fileID: 0}
   fireRate: 2
-  canonBallSpeed: 10

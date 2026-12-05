@@ -115,11 +115,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d6f054888d81a5458ff6bbfdd3f3dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathHUD
-  deathScreen: {fileID: 3324386374448592649}
-  deathCountText: {fileID: 5575579308300179328}
+  gameOverScreen: {fileID: 3324386374448592649}
+  scoreText: {fileID: 5575579308300179328}
   gameHUD: {fileID: 0}
-  countAnimationDuration: 2
-  restartDelay: 3
 --- !u!1 &3324386374448592649
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,7 +336,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Partie terminée !
+  m_text: "Partie termin\xE9e !"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfee48ca1a9f0ab4a96fe300ef9e3a40, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c6a1d3e5f7b94a2e8d0c1b3a5f7e9d21, type: 2}

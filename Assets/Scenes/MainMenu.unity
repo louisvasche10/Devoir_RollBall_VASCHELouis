@@ -469,8 +469,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'JOUER'
-
-'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfee48ca1a9f0ab4a96fe300ef9e3a40, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c6a1d3e5f7b94a2e8d0c1b3a5f7e9d21, type: 2}
@@ -748,8 +746,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'OPTIONS'
-
-'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfee48ca1a9f0ab4a96fe300ef9e3a40, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c6a1d3e5f7b94a2e8d0c1b3a5f7e9d21, type: 2}
@@ -2801,7 +2797,7 @@ RectTransform:
   - {fileID: 1433743188}
   - {fileID: 1947883273}
   - {fileID: 1373798355}
-  - {fileID: 3987590370693985768}
+  - {fileID: 4722768796944418792}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2818,7 +2814,7 @@ SceneRoots:
   - {fileID: 1200018879}
   - {fileID: 1358170774}
   - {fileID: 1184565135}
---- !u!1001 &654422421313088744
+--- !u!1001 &6387082326406186984
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2858,27 +2854,27 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4274897361302235624, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 7239367134514901992, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: pages.Array.data[0]
       value: 
       objectReference: {fileID: 1433743187}
-    - target: {fileID: 4274897361302235624, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 7239367134514901992, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: pages.Array.data[2]
       value: 
       objectReference: {fileID: 1373798354}
-    - target: {fileID: 4274897361302235624, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 7239367134514901992, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: pages.Array.data[3]
       value: 
       objectReference: {fileID: 1947883272}
-    - target: {fileID: 4274897361302235624, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 7239367134514901992, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: blockingPanels.Array.data[0]
       value: 
       objectReference: {fileID: 1641787162}
-    - target: {fileID: 4274897361302235624, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 7239367134514901992, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: clickSound
       value: 
       objectReference: {fileID: 1184565134}
-    - target: {fileID: 5399243398289776616, guid: 5b1a0e0f00000000b000000000000001, type: 3}
+    - target: {fileID: 855321359287632360, guid: 5b1a0e0f00000000b000000000000001, type: 3}
       propertyPath: clickSound
       value: 
       objectReference: {fileID: 1184565134}
@@ -2887,8 +2883,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b1a0e0f00000000b000000000000001, type: 3}
---- !u!224 &3987590370693985768 stripped
+--- !u!224 &4722768796944418792 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6428729816539553768, guid: 5b1a0e0f00000000b000000000000001, type: 3}
-  m_PrefabInstance: {fileID: 654422421313088744}
+  m_PrefabInstance: {fileID: 6387082326406186984}
   m_PrefabAsset: {fileID: 0}

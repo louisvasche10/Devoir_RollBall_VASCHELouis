@@ -129,6 +129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CanonBall
   speed: 20
   directionX: 1
+  lifeTime: 5
 --- !u!114 &8569021218129820487
 MonoBehaviour:
   m_ObjectHideFlags: 0

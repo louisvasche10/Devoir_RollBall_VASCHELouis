@@ -44,3 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cbb49205e887b44e9393d8eb707ed23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathManager
+  fallLimitY: -10
+  mainMenuScene: MainMenu

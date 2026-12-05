@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,8 +10,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Chute")]
-    [Tooltip("Sous cette hauteur, le joueur est tombé de la piste : fin de partie.")]
-    [SerializeField] private float fallLimitY = -10f;
+    [Tooltip("Mètres sous la hauteur de départ à partir desquels le joueur est tombé : fin de partie immédiate.")]
+    [SerializeField] private float fallDepth = 3f;
 
     [Header("Scènes")]
     [SerializeField] private string mainMenuScene = "MainMenu";
@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
 
     private Transform player;
     private float startZ;
+    private float startY;
 
     private void Awake()
     {
@@ -34,6 +35,7 @@ public class GameManager : MonoBehaviour
 
         player = FindFirstObjectByType<PlayerMovement>().transform;
         startZ = player.position.z;
+        startY = player.position.y;
     }
 
     private void Update()
@@ -45,7 +47,8 @@ public class GameManager : MonoBehaviour
 
         ScoreManager.Distance = player.position.z - startZ;
 
-        if (player.position.y < fallLimitY)
+        // La piste est à plat : passer sous le départ veut dire qu'on est tombé.
+        if (player.position.y < startY - fallDepth)
         {
             GameOver();
         }

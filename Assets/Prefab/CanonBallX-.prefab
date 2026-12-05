@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 7646941393315993524}
   - component: {fileID: 850925388408808090}
   - component: {fileID: 1039294074683554417}
-  - component: {fileID: 8596354451625241162}
   m_Layer: 0
   m_Name: CanonBallX-
   m_TagString: Untagged
@@ -157,6 +156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CanonBall
   speed: 25
   directionX: -1
+  lifeTime: 5
 --- !u!114 &1039294074683554417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,18 +169,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
---- !u!114 &8596354451625241162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5102440842927433451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17cb68f7b210bc94d93dc135b47b3588, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CanonController
-  canonBallPrefab: {fileID: 0}
-  canonBallSpawnPoint: {fileID: 0}
-  fireRate: 2
