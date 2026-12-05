@@ -31,9 +31,10 @@ public class MenuCarousel : MonoBehaviour
     {
         bool panelOpen = IsPanelOpen();
 
-        // Les flèches disparaissent quand Options ou la Boutique sont ouvertes.
+        // Les flèches et le bouton courant disparaissent quand Options ou la Boutique sont ouvertes.
         previousButton.gameObject.SetActive(!panelOpen);
         nextButton.gameObject.SetActive(!panelOpen);
+        pages[current].SetActive(!panelOpen);
 
         if (panelOpen)
         {
