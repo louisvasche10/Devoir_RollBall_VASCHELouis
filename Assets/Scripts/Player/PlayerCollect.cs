@@ -1,39 +1,38 @@
 using UnityEngine;
 
+// Ramasse les pièces, les malus et les bonus de saut touchés par la boule.
+// Les objets sont cachés (pas détruits) : le segment de piste les réaffiche
+// quand il est recyclé plus loin (voir TrackSegment).
 public class PlayerCollect : MonoBehaviour
 {
-    private void OnCollisionEnter(Collision collision)
-    {
-        CollectObject(collision.gameObject);
-    }
-
     private void OnTriggerEnter(Collider other)
     {
-        CollectObject(other.gameObject);
+        Collect(other.gameObject);
     }
 
-    private void CollectObject(GameObject collectible)
+    private void OnCollisionEnter(Collision collision)
     {
-        Target target = collectible.GetComponent<Target>();
-        Malus malus = collectible.GetComponent<Malus>();
-        JumpCollectible jumpCollectible = collectible.GetComponent<JumpCollectible>();
+        Collect(collision.gameObject);
+    }
 
-        if (target != null)
+    private void Collect(GameObject item)
+    {
+        if (item.TryGetComponent(out Coin coin))
         {
-            target.PlaySoundBonus();
-            ScoreManager.AddScore(1);
-            Destroy(collectible);
+            coin.PlaySound();
+            ScoreManager.AddCoins(1);
+            item.SetActive(false);
         }
-        else if (malus != null)
+        else if (item.TryGetComponent(out Malus malus))
         {
-            malus.PlaySoundMalus();
-            ScoreManager.AddScore(-1);
-            Destroy(collectible);
+            malus.PlaySound();
+            ScoreManager.AddCoins(-1);
+            item.SetActive(false);
         }
-        else if (jumpCollectible != null)
+        else if (item.TryGetComponent(out JumpCollectible _))
         {
             PlayerJump.AddJump();
-            Destroy(collectible);
+            item.SetActive(false);
         }
     }
 }
