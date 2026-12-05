@@ -1,35 +1,54 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// Piste infinie sans rien créer en jeu : les segments sont déjà posés dans la scène.
-// Quand le joueur a dépassé le segment le plus ancien, celui-ci est déplacé
-// au bout de la piste et reçoit un nouveau pattern d'obstacles (recyclage).
+// Piste infinie sans rien créer en jeu : tous les segments sont déjà posés dans la scène.
+// Quelques segments sont sur la piste, les autres attendent cachés (réserve).
+// Quand le joueur a dépassé le plus ancien, il est caché et un segment de la réserve,
+// choisi selon la distance parcourue (facile -> moyen -> difficile), est posé au bout.
 public class TrackGenerator : MonoBehaviour
 {
     [SerializeField] private Transform player;
 
-    [Tooltip("Segments de la scène, dans l'ordre. Ils sont alignés automatiquement au lancement.")]
+    [Tooltip("Segment de départ (calme), utilisé une seule fois.")]
+    [SerializeField] private TrackSegment startSegment;
+
+    [Tooltip("Tous les autres segments de la scène.")]
     [SerializeField] private TrackSegment[] segments;
 
-    [Tooltip("Nombre de segments sans obstacles au début de la partie.")]
-    [SerializeField] private int calmSegmentsAtStart = 2;
+    [Tooltip("Nombre de segments posés en même temps devant le joueur.")]
+    [SerializeField] private int segmentsOnTrack = 4;
 
     [Tooltip("Distance derrière le joueur avant de recycler un segment (la caméra ne doit plus le voir).")]
-    [SerializeField] private float recycleDistance = 15f;
+    [SerializeField] private float recycleDistance = 100f;
 
-    // Index du segment le plus en arrière (le prochain à recycler).
-    private int oldestIndex;
+    [Header("Difficulté (en mètres parcourus)")]
+    [Tooltip("À partir de cette distance, les segments moyens peuvent sortir.")]
+    [SerializeField] private float mediumFrom = 500f;
+    [Tooltip("À partir de cette distance, les segments difficiles peuvent sortir.")]
+    [SerializeField] private float hardFrom = 1500f;
+
+    // Segments posés, du plus ancien au plus récent.
+    private readonly Queue<TrackSegment> onTrack = new Queue<TrackSegment>();
+    private readonly List<TrackSegment> reserve = new List<TrackSegment>();
+    private TrackSegment newest;
+    private float startZ;
 
     private void Start()
     {
-        // Aligne les segments bout à bout à partir du premier.
-        for (int i = 0; i < segments.Length; i++)
+        startZ = player.position.z;
+        reserve.AddRange(segments);
+        foreach (TrackSegment s in segments)
         {
-            if (i > 0)
-            {
-                segments[i].transform.position = segments[i - 1].EndPosition;
-            }
+            s.gameObject.SetActive(false);
+        }
 
-            segments[i].Randomize(i >= calmSegmentsAtStart);
+        startSegment.Randomize(false);
+        onTrack.Enqueue(startSegment);
+        newest = startSegment;
+
+        while (onTrack.Count < segmentsOnTrack)
+        {
+            PlaceNext();
         }
     }
 
@@ -37,18 +56,63 @@ public class TrackGenerator : MonoBehaviour
     // fait trembler la physique. Si des parties durent aussi longtemps, ramener le monde vers 0.
     private void Update()
     {
-        TrackSegment oldest = segments[oldestIndex];
-
+        TrackSegment oldest = onTrack.Peek();
         if (player.position.z < oldest.EndPosition.z + recycleDistance)
         {
             return;
         }
 
-        TrackSegment newest = segments[(oldestIndex + segments.Length - 1) % segments.Length];
+        onTrack.Dequeue();
+        oldest.gameObject.SetActive(false);
+        if (oldest != startSegment)
+        {
+            reserve.Add(oldest);
+        }
 
-        oldest.transform.position = newest.EndPosition;
-        oldest.Randomize(true);
+        PlaceNext();
+    }
 
-        oldestIndex = (oldestIndex + 1) % segments.Length;
+    private void PlaceNext()
+    {
+        TrackSegment next = Pick();
+        reserve.Remove(next);
+
+        next.transform.position = newest.EndPosition;
+        next.gameObject.SetActive(true);
+        next.Randomize(true);
+
+        onTrack.Enqueue(next);
+        newest = next;
+    }
+
+    // Tire au hasard parmi les segments de la réserve autorisés à cette distance,
+    // en favorisant ceux du niveau de difficulté le plus haut débloqué.
+    private TrackSegment Pick()
+    {
+        float distance = newest.EndPosition.z - startZ;
+        int maxDifficulty = distance >= hardFrom ? 3 : distance >= mediumFrom ? 2 : 1;
+
+        var allowed = new List<TrackSegment>();
+        foreach (TrackSegment s in reserve)
+        {
+            if (s.difficulty <= maxDifficulty)
+            {
+                allowed.Add(s);
+                // Deux chances de plus pour le niveau le plus dur débloqué.
+                if (s.difficulty == maxDifficulty)
+                {
+                    allowed.Add(s);
+                    allowed.Add(s);
+                }
+            }
+        }
+
+        // Réserve vide pour ce niveau (ne devrait pas arriver avec 10 segments) : on prend n'importe lequel.
+        if (allowed.Count == 0)
+        {
+            allowed.AddRange(reserve);
+        }
+
+        return allowed[Random.Range(0, allowed.Count)];
     }
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 // Un morceau de piste (sol + décor) construit à la main dans l'éditeur.
 // Il contient plusieurs "patterns" : des groupes d'obstacles et de pièces.
@@ -13,6 +13,9 @@ public class TrackSegment : MonoBehaviour
 {
     [Tooltip("Objet vide placé à la fin du segment (le début du suivant).")]
     [SerializeField] private Transform endPoint;
+
+    [Tooltip("0 = segment de départ (jamais réutilisé), 1 = facile, 2 = moyen, 3 = difficile.")]
+    [Range(0, 3)] public int difficulty = 1;
 
     [Tooltip("Variantes d'obstacles et de pièces : une seule est affichée à la fois.")]
     [SerializeField] private GameObject[] patterns;

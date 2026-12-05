@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Chef d'orchestre de la partie infinie :
-// suit la distance parcourue et gère la fin de partie.
+// suit la distance parcourue, accélère le jeu avec le temps et gère la fin de partie.
 // Un seul GameManager par scène (prefab DeadSystem).
 public class GameManager : MonoBehaviour
 {
@@ -12,6 +12,11 @@ public class GameManager : MonoBehaviour
     [Header("Chute")]
     [Tooltip("Mètres sous la hauteur de départ à partir desquels le joueur est tombé : fin de partie immédiate.")]
     [SerializeField] private float fallDepth = 3f;
+
+    [Header("Accélération")]
+    [Tooltip("Vitesse du jeu atteinte au bout de 'secondsToMaxSpeed' (1 = vitesse normale).")]
+    [SerializeField] private float maxGameSpeed = 1.6f;
+    [SerializeField] private float secondsToMaxSpeed = 180f;
 
     [Header("Scènes")]
     [SerializeField] private string mainMenuScene = "MainMenu";
@@ -25,6 +30,7 @@ public class GameManager : MonoBehaviour
     private Transform player;
     private float startZ;
     private float startY;
+    private float runTime;
 
     private void Awake()
     {
@@ -44,6 +50,10 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
+
+        // Tout le jeu accélère doucement (déplacements, obstacles, canons) sans toucher aux réglages du joueur.
+        runTime += Time.unscaledDeltaTime;
+        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed);
 
         ScoreManager.Distance = player.position.z - startZ;
 
