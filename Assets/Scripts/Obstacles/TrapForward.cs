@@ -1,12 +1,17 @@
 using UnityEngine;
 
-// Piège qui fonce vers le joueur quand il s'approche (comme un train qui arrive en face).
+// Piège qui fonce vers le joueur quand il s'approche (une grosse boule de billard qui roule vers lui).
 // Reprend sa place de départ à chaque réactivation, car les segments sont réutilisés.
 public class TrapForward : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
     [Tooltip("Distance (en Z) à laquelle le piège se met à bouger.")]
     [SerializeField] private float detectionDistance = 15f;
+
+    [Header("Boule qui roule (optionnel)")]
+    [Tooltip("Modèle tourné pendant le déplacement, pour qu'il roule au lieu de glisser.")]
+    [SerializeField] private Transform rollingModel;
+    [SerializeField] private float rollRadius = 1.75f;
 
     private Transform player;
     private Vector3 startLocalPosition;
@@ -34,6 +39,12 @@ public class TrapForward : MonoBehaviour
         if (isMoving)
         {
             transform.position += Vector3.back * speed * Time.deltaTime;
+
+            if (rollingModel != null)
+            {
+                // Distance parcourue / rayon = angle de rotation (vers l'arrière, autour de l'axe X).
+                rollingModel.Rotate(-speed * Time.deltaTime / rollRadius * Mathf.Rad2Deg, 0f, 0f, Space.World);
+            }
         }
     }
 }
