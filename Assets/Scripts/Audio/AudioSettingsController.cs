@@ -24,9 +24,13 @@ public class AudioSettingsController : MonoBehaviour
 
         volumeSlider.onValueChanged.AddListener(SetVolume);
 
-        volumeSlider.value = 50;
-        SetVolume(50);
+        // Volume gardé d'une partie à l'autre.
+        float saved = PlayerPrefs.GetFloat(VolumeKey, 50f);
+        volumeSlider.value = saved;
+        SetVolume(saved);
     }
+
+    private const string VolumeKey = "Volume";
 
     public void SetVolume(float volume)
     {
@@ -42,5 +46,6 @@ public class AudioSettingsController : MonoBehaviour
         }
 
         volumeText.text = Mathf.RoundToInt(volume) + "%";
+        PlayerPrefs.SetFloat(VolumeKey, volume);
     }
 }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2177444708453678014}
   - component: {fileID: 4631297365382012386}
   - component: {fileID: 2911645471327654425}
+  - component: {fileID: 8022134274279176683}
   m_Layer: 0
   m_Name: Boule8
   m_TagString: Untagged
@@ -96,6 +97,20 @@ MonoBehaviour:
   isScaling: 0
   useEasingForScaling: 0
   scaleLerpSpeed: 1
+--- !u!114 &8022134274279176683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2236915878783815057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
+  key: malus
+  message: "Boule 8 = <color=#C77DFF>-1 pi\xE8ce</color>, \xE9vite-la !"
 --- !u!1 &4834558419830369225
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,7 +284,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 50b367e7fe15ea444a79e46bd3cc6280, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 5785ba9488d77f041a82763d15485156, type: 2}
+      objectReference: {fileID: 2100000, guid: 01c6494ca0c8e0341a37b94b733ad881, type: 2}
     - target: {fileID: 919132149155446097, guid: 50b367e7fe15ea444a79e46bd3cc6280, type: 3}
       propertyPath: m_Name
       value: Anneau

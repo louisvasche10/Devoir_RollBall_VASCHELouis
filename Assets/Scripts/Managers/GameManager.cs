@@ -60,12 +60,15 @@ public class GameManager : MonoBehaviour
         // La piste est à plat : passer sous le départ veut dire qu'on est tombé.
         if (player.position.y < startY - fallDepth)
         {
-            GameOver();
+            GameOver("Boulie a raté la table…");
         }
     }
 
+    // Phrase affichée sur l'écran de fin, selon ce qui a tué Boulie.
+    public string DeathMessage { get; private set; }
+
     // Appelé par les obstacles (DeathTriggerEffect) ou en cas de chute.
-    public void GameOver()
+    public void GameOver(string message = null)
     {
         if (IsGameOver)
         {
@@ -73,6 +76,7 @@ public class GameManager : MonoBehaviour
         }
 
         IsGameOver = true;
+        DeathMessage = message;
         IsNewRecord = ScoreManager.SaveBestScore();
 
         // Les pièces de la partie vont dans la cagnotte de la boutique.

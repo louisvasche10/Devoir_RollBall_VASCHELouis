@@ -9,6 +9,12 @@ public class CanonBall : MonoBehaviour
     [SerializeField] private float directionX = -1f;
     [SerializeField] private float lifeTime = 5f;
 
+    // Canon d'un segment en miroir : le boulet part de l'autre côté.
+    public void FlipDirection()
+    {
+        directionX = -directionX;
+    }
+
     private void Start()
     {
         GetComponent<Rigidbody>().linearVelocity = new Vector3(directionX * speed, 0f, 0f);

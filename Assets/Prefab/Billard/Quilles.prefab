@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 800953546758138375}
   - component: {fileID: 6304013452601762389}
   - component: {fileID: 2494528415833298342}
+  - component: {fileID: 3629818489579347818}
+  - component: {fileID: 1786311639083081251}
   m_Layer: 0
   m_Name: Quille
   m_TagString: Untagged
@@ -69,6 +71,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
+  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
+    !</size>"
+--- !u!54 &3629818489579347818
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1212161952511551615}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &1786311639083081251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1212161952511551615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f09ec577c47cbb4eb583ffdc9aee7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Quille
+  knockForce: 9
 --- !u!1 &1364413812193748941
 GameObject:
   m_ObjectHideFlags: 0
@@ -80,6 +124,8 @@ GameObject:
   - component: {fileID: 3590966234219137938}
   - component: {fileID: 5761095815404277666}
   - component: {fileID: 5045812312865132953}
+  - component: {fileID: 9080521796441133075}
+  - component: {fileID: 6816074795796173406}
   m_Layer: 0
   m_Name: Quille
   m_TagString: Untagged
@@ -138,6 +184,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
+  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
+    !</size>"
+--- !u!54 &9080521796441133075
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364413812193748941}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &6816074795796173406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364413812193748941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f09ec577c47cbb4eb583ffdc9aee7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Quille
+  knockForce: 9
 --- !u!1 &2321586559157353133
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +237,8 @@ GameObject:
   - component: {fileID: 7564284437882350903}
   - component: {fileID: 7792335019244490769}
   - component: {fileID: 4422467623196481494}
+  - component: {fileID: 8218555735557686708}
+  - component: {fileID: 8312293109080808185}
   m_Layer: 0
   m_Name: Quille
   m_TagString: Untagged
@@ -207,6 +297,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
+  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
+    !</size>"
+--- !u!54 &8218555735557686708
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2321586559157353133}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &8312293109080808185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2321586559157353133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f09ec577c47cbb4eb583ffdc9aee7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Quille
+  knockForce: 9
 --- !u!1 &3259047766777229988
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,6 +350,8 @@ GameObject:
   - component: {fileID: 1155127912874815331}
   - component: {fileID: 863337017555042296}
   - component: {fileID: 5966403898332491830}
+  - component: {fileID: 4918033364647012721}
+  - component: {fileID: 8622879347828753717}
   m_Layer: 0
   m_Name: Quille
   m_TagString: Untagged
@@ -276,6 +410,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
+  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
+    !</size>"
+--- !u!54 &4918033364647012721
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3259047766777229988}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &8622879347828753717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3259047766777229988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f09ec577c47cbb4eb583ffdc9aee7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Quille
+  knockForce: 9
 --- !u!1 &6669537490548487534
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,6 +463,8 @@ GameObject:
   - component: {fileID: 4081569289416161712}
   - component: {fileID: 7982316903366171613}
   - component: {fileID: 7541446125382941527}
+  - component: {fileID: 4091158913691707416}
+  - component: {fileID: 5246203728241973083}
   m_Layer: 0
   m_Name: Quille
   m_TagString: Untagged
@@ -345,6 +523,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
+  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
+    !</size>"
+--- !u!54 &4091158913691707416
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6669537490548487534}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &5246203728241973083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6669537490548487534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f09ec577c47cbb4eb583ffdc9aee7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Quille
+  knockForce: 9
 --- !u!1 &8560538361142283503
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,6 +574,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3930191858758240792}
+  - component: {fileID: 7153325654446111645}
+  - component: {fileID: 8153176159277459213}
   m_Layer: 0
   m_Name: Quilles
   m_TagString: Untagged
@@ -381,6 +603,34 @@ Transform:
   - {fileID: 7564284437882350903}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7153325654446111645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8560538361142283503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be8fe04b97592a4f9133bcb54ec2d13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuillesGroup
+  strikeBonus: 5
+--- !u!114 &8153176159277459213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8560538361142283503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
+  key: quilles
+  message: "Quilles mortelles\u2026 sauf en <color=#FFD54A>BOOST (Maj)</color> :
+    STRIKE !"
 --- !u!1001 &520637000682306224
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -26,9 +26,11 @@ public class TeleportPortal : MonoBehaviour
         }
 
         PlaySoundTeleporter();
+        BoulieFace.Dizzy();
 
         rb.position = destination.position;
-        rb.linearVelocity = Vector3.zero;
+        // Garde l'élan vers l'avant : la boule ressort de la poche sans s'arrêter net.
+        rb.linearVelocity = new Vector3(0f, 0f, Mathf.Max(0f, rb.linearVelocity.z));
         rb.angularVelocity = Vector3.zero;
     }
 

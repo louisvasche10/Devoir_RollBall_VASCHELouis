@@ -13,6 +13,8 @@ public class GameOverHud : MonoBehaviour
     [SerializeField] private GameObject gameHUD;
 
     [Header("Textes")]
+    [Tooltip("Titre : remplacé par la phrase qui dit ce qui a tué Boulie.")]
+    [SerializeField] private TMP_Text titleText;
     [FormerlySerializedAs("deathCountText")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text recordText;
@@ -23,6 +25,7 @@ public class GameOverHud : MonoBehaviour
     [SerializeField] private Button menuButton;
 
     private bool isShowing;
+    private float shownAt;
 
     private void Awake()
     {
@@ -46,7 +49,8 @@ public class GameOverHud : MonoBehaviour
 
     private void Update()
     {
-        if (!isShowing)
+        // Courte pause : la touche Espace du saut qui tue ne doit pas relancer la partie avant qu'on voie le score.
+        if (!isShowing || Time.unscaledTime < shownAt + 0.6f)
         {
             return;
         }
@@ -64,6 +68,7 @@ public class GameOverHud : MonoBehaviour
     private void Show()
     {
         isShowing = true;
+        shownAt = Time.unscaledTime;
         Time.timeScale = 0f;
 
         if (gameHUD != null)
@@ -71,6 +76,10 @@ public class GameOverHud : MonoBehaviour
             gameHUD.SetActive(false);
         }
 
+        if (titleText != null && !string.IsNullOrEmpty(GameManager.Instance.DeathMessage))
+        {
+            titleText.text = GameManager.Instance.DeathMessage;
+        }
         scoreText.text = ScoreManager.Score.ToString();
         recordText.text = GameManager.Instance.IsNewRecord
             ? "<color=#FFD54A>Nouveau record !</color>"

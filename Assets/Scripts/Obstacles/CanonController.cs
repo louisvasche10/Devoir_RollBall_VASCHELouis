@@ -22,6 +22,10 @@ public class CanonController : MonoBehaviour
 
     private void Fire()
     {
-        Instantiate(canonBallPrefab, canonBallSpawnPoint.position, canonBallSpawnPoint.rotation);
+        GameObject ball = Instantiate(canonBallPrefab, canonBallSpawnPoint.position, canonBallSpawnPoint.rotation);
+        if (transform.lossyScale.x < 0f)
+        {
+            ball.GetComponent<CanonBall>().FlipDirection();
+        }
     }
 }

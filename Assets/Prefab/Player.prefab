@@ -162,7 +162,7 @@ MonoBehaviour:
   horizontalSpeed: 20
   horizontalLerpSpeed: 4
   normalSpeed: 25
-  brakeSpeed: 2
+  brakeSpeed: 15
   forwardAcceleration: 25
 --- !u!114 &5077368925275886672
 MonoBehaviour:
@@ -395,6 +395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 3834668822668536870}
+  heightSmoothTime: 0.15
 --- !u!82 &8766186005767580644
 AudioSource:
   m_ObjectHideFlags: 0

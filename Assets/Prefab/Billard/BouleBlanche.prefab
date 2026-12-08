@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7029950273142565868}
   - component: {fileID: 3795425447694954601}
   - component: {fileID: 8607504869703534810}
+  - component: {fileID: 4971307725424227945}
   m_Layer: 0
   m_Name: BouleBlanche
   m_TagString: Untagged
@@ -55,7 +56,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.7
+  m_Radius: 1.1
   m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!114 &3795425447694954601
 MonoBehaviour:
@@ -95,6 +96,20 @@ MonoBehaviour:
   isScaling: 0
   useEasingForScaling: 0
   scaleLerpSpeed: 1
+--- !u!114 &4971307725424227945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4308600840676783685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
+  key: saut
+  message: Boule blanche = +1 saut, puis <color=#4DE3FF>ESPACE</color>
 --- !u!1 &5016371215997721961
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +205,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 50b367e7fe15ea444a79e46bd3cc6280, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: abb0225e39a82864bac3cb18194d2ef7, type: 2}
+      objectReference: {fileID: 2100000, guid: 661c89367c1b96d4ab08222e316a792f, type: 2}
     - target: {fileID: 919132149155446097, guid: 50b367e7fe15ea444a79e46bd3cc6280, type: 3}
       propertyPath: m_Name
       value: Anneau

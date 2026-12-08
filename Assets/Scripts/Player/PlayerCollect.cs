@@ -7,32 +7,50 @@ public class PlayerCollect : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        Collect(other.gameObject);
+        Collect(other);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Collect(collision.gameObject);
+        // Rebond fort contre une bande : Boulie a la tête qui tourne.
+        if (collision.collider.name == "Bande collision" && Mathf.Abs(collision.relativeVelocity.x) > 6f)
+        {
+            BoulieFace.Dizzy();
+        }
+
+        Collect(collision.collider);
     }
 
-    private void Collect(GameObject item)
+    // Le collider touché peut être un enfant du modèle : on cherche le composant dans ses parents.
+    private void Collect(Collider other)
     {
-        if (item.TryGetComponent(out Coin coin))
+        Coin coin = other.GetComponentInParent<Coin>();
+        if (coin != null)
         {
             coin.PlaySound();
             ScoreManager.AddCoins(1);
-            item.SetActive(false);
+            BoulieFace.Happy();
+            coin.gameObject.SetActive(false);
+            return;
         }
-        else if (item.TryGetComponent(out Malus malus))
+
+        Malus malus = other.GetComponentInParent<Malus>();
+        if (malus != null)
         {
             malus.PlaySound();
             ScoreManager.AddCoins(-1);
-            item.SetActive(false);
+            BoulieFace.Dizzy();
+            malus.gameObject.SetActive(false);
+            return;
         }
-        else if (item.TryGetComponent(out JumpCollectible _))
+
+        JumpCollectible jump = other.GetComponentInParent<JumpCollectible>();
+        if (jump != null)
         {
             PlayerJump.AddJump();
-            item.SetActive(false);
+            BoulieFace.Happy();
+            Announcer.Show("+1 SAUT  (Espace)", new Color(0.35f, 0.9f, 1f));
+            jump.gameObject.SetActive(false);
         }
     }
 }

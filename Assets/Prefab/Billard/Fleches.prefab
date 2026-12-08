@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2803184760321744072}
   - component: {fileID: 7922138159925906325}
   - component: {fileID: 8235277439166445039}
+  - component: {fileID: 1294936514561747312}
   m_Layer: 0
   m_Name: Fleches
   m_TagString: Untagged
@@ -68,6 +69,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AcceleratorEffect
   audioSource: {fileID: 0}
+--- !u!114 &1294936514561747312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575761919754503369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
+  key: fleches
+  message: "Fl\xE8ches = turbo gratuit !"
 --- !u!1001 &3532111872097945014
 PrefabInstance:
   m_ObjectHideFlags: 0
