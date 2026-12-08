@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
 
         // Tout le jeu accélère doucement (déplacements, obstacles, canons) sans toucher aux réglages du joueur.
         runTime += Time.unscaledDeltaTime;
-        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed);
+        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed) * MomentEcole.Slow;
 
         ScoreManager.Distance = player.position.z - startZ;
 

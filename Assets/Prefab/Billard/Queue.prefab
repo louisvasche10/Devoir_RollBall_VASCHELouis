@@ -84,7 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: Boulie s'est fait tacler par une queue !
+  deathMessage: "Boulie s'est fait tacler par une queue !\n<size=60%>Passe quand elle repart de l'autre côté</size>"
 --- !u!1001 &124616467501453102
 PrefabInstance:
   m_ObjectHideFlags: 0

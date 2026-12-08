@@ -1,50 +1,26 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
+// Jauge de boost en forme de queue de billard : elle se remplit de craie bleue pendant la recharge.
 public class BoostHUD : MonoBehaviour
 {
     [Header("Boost HUD")]
     [SerializeField] private Image barFill;
-    [SerializeField] private TMP_Text boostPrompt;
-    [SerializeField] private Color idleColor = Color.gray;
-    [SerializeField] private Color activeColor = Color.white;
+    [SerializeField] private Graphic keyCap;
+    [SerializeField] private Color idleColor = new Color(1f, 1f, 1f, 0.35f);
+    [SerializeField] private Color readyColor = new Color(0.56f, 0.85f, 1f);
 
     private PlayerBoostSpace playerBoost;
 
     private void Start()
     {
         playerBoost = FindFirstObjectByType<PlayerBoostSpace>();
-        UpdateHUD();
     }
 
     private void Update()
     {
-        UpdateHUD();
-    }
-
-    private void UpdateHUD()
-    {
-        if (playerBoost == null)
-        {
-            return;
-        }
-
-        if (barFill != null)
-        {
-            barFill.fillAmount = playerBoost.BoostAmount;
-        }
-
-        if (boostPrompt != null)
-        {
-            if (playerBoost.IsBoosting)
-            {
-                boostPrompt.color = activeColor;
-            }
-            else
-            {
-                boostPrompt.color = idleColor;
-            }
-        }
+        barFill.fillAmount = playerBoost.BoostAmount;
+        // La touche s'allume quand le boost est prêt : c'est le moment d'appuyer.
+        keyCap.color = playerBoost.BoostAmount >= 1f && !playerBoost.IsBoosting ? readyColor : idleColor;
     }
 }

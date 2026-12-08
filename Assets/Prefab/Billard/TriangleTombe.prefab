@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 508489858458953933}
   - component: {fileID: 7870572233174576869}
-  - component: {fileID: 736185918192400250}
   m_Layer: 0
   m_Name: TriangleTombe
   m_TagString: Untagged
@@ -56,21 +55,6 @@ MonoBehaviour:
   fallTime: 0.25
   groundTime: 1.6
   riseTime: 1
---- !u!114 &736185918192400250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 314155328399259949}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
-  key: triangle
-  message: "<color=#FF5A4A>Ombre rouge</color> = \xE7a tombe ! Passe \xE0 c\xF4t\xE9
-    ou attends"
 --- !u!1 &902555042962725172
 GameObject:
   m_ObjectHideFlags: 0

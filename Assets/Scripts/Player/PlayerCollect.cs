@@ -49,7 +49,7 @@ public class PlayerCollect : MonoBehaviour
         {
             PlayerJump.AddJump();
             BoulieFace.Happy();
-            Announcer.Show("+1 SAUT  (Espace)", new Color(0.35f, 0.9f, 1f));
+            Announcer.Show("+1 SAUT", new Color(0.35f, 0.9f, 1f));
             jump.gameObject.SetActive(false);
         }
     }

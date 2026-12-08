@@ -42,7 +42,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1955313995048368276}
   - component: {fileID: 8639223670349612431}
-  - component: {fileID: 6387454020700580238}
   m_Layer: 0
   m_Name: QueueVise
   m_TagString: Untagged
@@ -93,20 +92,6 @@ MonoBehaviour:
   aimTime: 1.2
   pauseTime: 1.6
   ballSpeed: 24
---- !u!114 &6387454020700580238
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2579135390015918911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78ec38f02a157074a8e04db7a30767da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HintTrigger
-  key: queuevise
-  message: "<color=#FF5A4A>Trait rouge</color> = une boule va passer l\xE0 !"
 --- !u!1 &4205423687843716580
 GameObject:
   m_ObjectHideFlags: 0
