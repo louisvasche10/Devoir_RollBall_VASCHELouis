@@ -119,7 +119,6 @@ $g.DrawPath((New-Object Drawing.Pen ([Drawing.Color]::FromArgb(255, 0x5A, 0x2E, 
 $inner = [Chalk]::Rounded((New-Object Drawing.RectangleF 34, 34, 444, 444), 34)
 $g.FillPath((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 0x0F, 0x5A, 0x3A))), $inner)
 $g.DrawPath((New-Object Drawing.Pen ([Drawing.Color]::FromArgb(255, 0x0A, 0x3F, 0x29)), 5), $inner)
-foreach ($d in @(@(19, 19), @(493, 19), @(19, 493), @(493, 493))) { $g.FillEllipse((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 0xF3, 0xEA, 0xD3))), $d[0] - 6, $d[1] - 6, 12, 12) }
 $b.Save("$ui\carte.png", [Drawing.Imaging.ImageFormat]::Png); $b.Dispose()
 
 # Queue de billard verticale (fond bois) et sa version pleine (craie bleue) pour la jauge de boost.

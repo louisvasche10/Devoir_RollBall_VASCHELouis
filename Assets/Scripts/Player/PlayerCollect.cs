@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Ramasse les pièces, les malus et les bonus de saut touchés par la boule.
+// Ramasse les pièces et les bonus de saut touchés par la boule.
 // Les objets sont cachés (pas détruits) : le segment de piste les réaffiche
 // quand il est recyclé plus loin (voir TrackSegment).
 public class PlayerCollect : MonoBehaviour
@@ -31,16 +31,6 @@ public class PlayerCollect : MonoBehaviour
             ScoreManager.AddCoins(1);
             BoulieFace.Happy();
             coin.gameObject.SetActive(false);
-            return;
-        }
-
-        Malus malus = other.GetComponentInParent<Malus>();
-        if (malus != null)
-        {
-            malus.PlaySound();
-            ScoreManager.AddCoins(-1);
-            BoulieFace.Dizzy();
-            malus.gameObject.SetActive(false);
             return;
         }
 

@@ -51,9 +51,16 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // Arrêt du tuto : tout est figé, et l'accélération ne compte pas ce temps-là.
+        if (TutoPath.Paused)
+        {
+            Time.timeScale = 0f;
+            return;
+        }
+
         // Tout le jeu accélère doucement (déplacements, obstacles, canons) sans toucher aux réglages du joueur.
         runTime += Time.unscaledDeltaTime;
-        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed) * MomentEcole.Slow;
+        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed);
 
         ScoreManager.Distance = player.position.z - startZ;
 

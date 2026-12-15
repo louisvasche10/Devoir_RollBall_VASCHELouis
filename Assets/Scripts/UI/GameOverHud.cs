@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 
 // Écran de fin de partie : score, record, distance et pièces,
-// avec deux boutons (Rejouer / Menu) utilisables à la souris ou au clavier (Espace/Entrée, Échap).
+// avec deux boutons (Rejouer / Menu) à cliquer à la souris.
 public class GameOverHud : MonoBehaviour
 {
     [Header("Écran de fin")]
@@ -23,9 +23,6 @@ public class GameOverHud : MonoBehaviour
     [Header("Boutons")]
     [SerializeField] private Button restartButton;
     [SerializeField] private Button menuButton;
-
-    private bool isShowing;
-    private float shownAt;
 
     private void Awake()
     {
@@ -47,28 +44,8 @@ public class GameOverHud : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        // Courte pause : la touche Espace du saut qui tue ne doit pas relancer la partie avant qu'on voie le score.
-        if (!isShowing || Time.unscaledTime < shownAt + 0.6f)
-        {
-            return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
-        {
-            GameManager.Instance.Restart();
-        }
-        else if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            GameManager.Instance.GoToMenu();
-        }
-    }
-
     private void Show()
     {
-        isShowing = true;
-        shownAt = Time.unscaledTime;
         Time.timeScale = 0f;
 
         if (gameHUD != null)

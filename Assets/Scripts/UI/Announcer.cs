@@ -1,19 +1,17 @@
 ﻿using TMPro;
 using UnityEngine;
 
-// Grosses annonces du HUD (STRIKE !, +1 SAUT) et suivi des marques à la craie dépassées par Boulie.
+// Grosses annonces du HUD (STRIKE !, +1 SAUT).
 public class Announcer : MonoBehaviour
 {
     [SerializeField] private TMP_Text announceText;
 
     private static Announcer instance;
-    private Transform player;
-    private float announceUntil, nextScan;
+    private float announceUntil;
 
     private void Awake()
     {
         instance = this;
-        player = FindFirstObjectByType<PlayerMovement>().transform;
         announceText.text = "";
     }
 
@@ -37,19 +35,6 @@ public class Announcer : MonoBehaviour
         if (Time.unscaledTime > announceUntil)
         {
             announceText.text = "";
-        }
-
-        if (Time.unscaledTime < nextScan)
-        {
-            return;
-        }
-        nextScan = Time.unscaledTime + 0.25f;
-        foreach (HintTrigger h in HintTrigger.Active)
-        {
-            if (player.position.z > h.transform.position.z)
-            {
-                h.Passed();
-            }
         }
     }
 }

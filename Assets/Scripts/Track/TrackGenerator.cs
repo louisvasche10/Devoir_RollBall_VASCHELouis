@@ -12,6 +12,9 @@ public class TrackGenerator : MonoBehaviour
     [Tooltip("Segment de départ (calme), utilisé une seule fois.")]
     [SerializeField] private TrackSegment startSegment;
 
+    [Tooltip("Chemin du tuto : remplace le segment de départ tant que le tuto n'est pas fini.")]
+    [SerializeField] private TrackSegment tutoSegment;
+
     [Tooltip("Tous les autres segments de la scène.")]
     [SerializeField] private TrackSegment[] segments;
 
@@ -40,6 +43,17 @@ public class TrackGenerator : MonoBehaviour
         foreach (TrackSegment s in segments)
         {
             s.gameObject.SetActive(false);
+        }
+
+        if (tutoSegment != null)
+        {
+            bool tuto = TutoPath.Pending;
+            tutoSegment.gameObject.SetActive(tuto);
+            startSegment.gameObject.SetActive(!tuto);
+            if (tuto)
+            {
+                startSegment = tutoSegment;
+            }
         }
 
         startSegment.Randomize(false);

@@ -42,7 +42,6 @@ public class TrackSegment : MonoBehaviour
 
         // Réaffiche les objets ramassés au passage précédent.
         Show<Coin>(chosen);
-        Show<Malus>(chosen);
         Show<JumpCollectible>(chosen);
         Show<AcceleratorEffect>(chosen);
 
