@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // À mettre sur tout obstacle mortel (quilles, queues, boulets) avec un collider en trigger :
-// si la boule le touche, la partie est finie. Exception : une quille touchée pendant un boost est renversée (STRIKE).
+// si la boule le touche, la partie est finie. Exception : une quille touchée pendant un accélérateur est renversée (STRIKE).
 public class DeathTriggerEffect : MonoBehaviour
 {
     [Tooltip("Phrase de l'écran de fin quand cet obstacle tue Boulie.")]
@@ -29,20 +29,12 @@ public class DeathTriggerEffect : MonoBehaviour
             return;
         }
 
-        if (TryGetComponent(out Quille quille) && IsBoosting(player))
+        if (TryGetComponent(out Quille quille) && player.GetComponent<PlayerBoost>().IsBoosting)
         {
             quille.Knock(player.GetComponent<Rigidbody>().linearVelocity);
             return;
         }
 
         GameManager.Instance.GameOver(deathMessage);
-    }
-
-    // Boost Shift ou flèches d'accélération : dans les deux cas, Boulie fonce.
-    private static bool IsBoosting(PlayerMovement player)
-    {
-        PlayerBoostSpace dash = player.GetComponent<PlayerBoostSpace>();
-        PlayerBoost arrows = player.GetComponent<PlayerBoost>();
-        return (dash != null && dash.IsBoosting) || (arrows != null && arrows.IsBoosting);
     }
 }

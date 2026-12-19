@@ -45,9 +45,9 @@ public class TrackGenerator : MonoBehaviour
             s.gameObject.SetActive(false);
         }
 
+        bool tuto = tutoSegment != null && TutoPath.Pending;
         if (tutoSegment != null)
         {
-            bool tuto = TutoPath.Pending;
             tutoSegment.gameObject.SetActive(tuto);
             startSegment.gameObject.SetActive(!tuto);
             if (tuto)
@@ -62,9 +62,11 @@ public class TrackGenerator : MonoBehaviour
         onTrack.Enqueue(startSegment);
         newest = startSegment;
 
+        // Après le tuto, Boulie atterrit du tremplin : le premier segment est calme.
+        PlaceNext(!tuto);
         while (onTrack.Count < segmentsOnTrack)
         {
-            PlaceNext();
+            PlaceNext(true);
         }
     }
 
@@ -85,17 +87,17 @@ public class TrackGenerator : MonoBehaviour
             reserve.Add(oldest);
         }
 
-        PlaceNext();
+        PlaceNext(true);
     }
 
-    private void PlaceNext()
+    private void PlaceNext(bool withObstacles)
     {
         TrackSegment next = Pick();
         reserve.Remove(next);
 
         next.transform.position = newest.EndPosition;
         next.gameObject.SetActive(true);
-        next.Randomize(true);
+        next.Randomize(withObstacles);
 
         onTrack.Enqueue(next);
         newest = next;

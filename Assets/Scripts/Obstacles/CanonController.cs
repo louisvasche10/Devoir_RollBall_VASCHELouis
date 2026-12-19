@@ -23,9 +23,9 @@ public class CanonController : MonoBehaviour
     private void Fire()
     {
         GameObject ball = Instantiate(canonBallPrefab, canonBallSpawnPoint.position, canonBallSpawnPoint.rotation);
-        if (transform.lossyScale.x < 0f)
-        {
-            ball.GetComponent<CanonBall>().FlipDirection();
-        }
+        // Le boulet sort par la bouche du canon : vrai quelle que soit la rotation ou le miroir du segment.
+        Vector3 direction = canonBallSpawnPoint.position - transform.position;
+        direction.y = 0f;
+        ball.GetComponent<CanonBall>().Launch(direction.normalized);
     }
 }

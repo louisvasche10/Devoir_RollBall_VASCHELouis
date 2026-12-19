@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 5077368925275886672}
   - component: {fileID: 5366385853642307941}
   - component: {fileID: 1406639205233392467}
-  - component: {fileID: 2102077958347081289}
   - component: {fileID: 7236158667055578858}
   - component: {fileID: 7314159265358979001}
   m_Layer: 0
@@ -202,21 +201,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71f097d3421f211409dda9502d196a92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
---- !u!114 &2102077958347081289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58070331210776213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e312435cb352aff4298c05c605042478, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBoostSpace
-  boostForce: 20
-  boostDuration: 2
-  rechargeDuration: 3
 --- !u!114 &7236158667055578858
 MonoBehaviour:
   m_ObjectHideFlags: 0

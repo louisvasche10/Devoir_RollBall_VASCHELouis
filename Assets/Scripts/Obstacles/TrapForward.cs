@@ -4,9 +4,9 @@ using UnityEngine;
 // Reprend sa place de départ à chaque réactivation, car les segments sont réutilisés.
 public class TrapForward : MonoBehaviour
 {
-    [SerializeField] private float speed = 5f;
-    [Tooltip("Distance (en Z) à laquelle le piège se met à bouger.")]
-    [SerializeField] private float detectionDistance = 15f;
+    [SerializeField] private float rollSpeed = 14f;
+    [Tooltip("Distance (en Z) à laquelle le piège se met à bouger. Boulie roule à 15 m/s : 45 m laisse ~1,5 s pour réagir.")]
+    [SerializeField] private float triggerDistance = 45f;
 
     [Header("Boule qui roule (optionnel)")]
     [Tooltip("Modèle tourné pendant le déplacement, pour qu'il roule au lieu de glisser.")]
@@ -31,19 +31,19 @@ public class TrapForward : MonoBehaviour
 
     private void Update()
     {
-        if (!isMoving && transform.position.z - player.position.z <= detectionDistance)
+        if (!isMoving && transform.position.z - player.position.z <= triggerDistance)
         {
             isMoving = true;
         }
 
         if (isMoving)
         {
-            transform.position += Vector3.back * speed * Time.deltaTime;
+            transform.position += Vector3.back * rollSpeed * Time.deltaTime;
 
             if (rollingModel != null)
             {
                 // Distance parcourue / rayon = angle de rotation (vers l'arrière, autour de l'axe X).
-                rollingModel.Rotate(-speed * Time.deltaTime / rollRadius * Mathf.Rad2Deg, 0f, 0f, Space.World);
+                rollingModel.Rotate(-rollSpeed * Time.deltaTime / rollRadius * Mathf.Rad2Deg, 0f, 0f, Space.World);
             }
         }
     }
