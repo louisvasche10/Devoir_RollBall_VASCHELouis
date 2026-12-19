@@ -16,6 +16,8 @@ public class TutoPath : MonoBehaviour
     [SerializeField] private Sprite[] images;
     [Tooltip("Distance (m) avant l'arrêt où le jeu se fige.")]
     [SerializeField] private float triggerDistance = 8f;
+    [Tooltip("Bout du chemin du tuto : le tuto n'est fini qu'une fois la dernière zone d'entraînement passée.")]
+    [SerializeField] private Transform finish;
 
     public static bool Pending => PlayerPrefs.GetInt(DoneKey, 0) == 0;
     public static bool Paused { get; private set; }
@@ -40,6 +42,18 @@ public class TutoPath : MonoBehaviour
             return;
         }
 
+        // Le tuto n'est fini qu'au bout du chemin : si Boulie meurt avant, il revient à la partie suivante.
+        if (next >= stops.Length)
+        {
+            if (player.position.z > finish.position.z)
+            {
+                active = false;
+                PlayerPrefs.SetInt(DoneKey, 1);
+                PlayerPrefs.Save();
+            }
+            return;
+        }
+
         if (player.position.z > stops[next].position.z - triggerDistance)
         {
             Paused = true;
@@ -48,17 +62,10 @@ public class TutoPath : MonoBehaviour
         }
     }
 
-    // Le tuto n'est fini qu'au dernier arrêt : si Boulie meurt avant, il revient à la partie suivante.
     private void Continue()
     {
         panel.SetActive(false);
         Paused = false;
         next++;
-        if (next >= stops.Length)
-        {
-            active = false;
-            PlayerPrefs.SetInt(DoneKey, 1);
-            PlayerPrefs.Save();
-        }
     }
 }

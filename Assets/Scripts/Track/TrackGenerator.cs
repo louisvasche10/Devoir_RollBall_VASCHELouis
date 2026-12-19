@@ -53,6 +53,8 @@ public class TrackGenerator : MonoBehaviour
             if (tuto)
             {
                 startSegment = tutoSegment;
+                // La difficulté se compte après le tuto : il est suivi de segments faciles, comme une partie normale.
+                startZ = tutoSegment.EndPosition.z;
             }
         }
 
