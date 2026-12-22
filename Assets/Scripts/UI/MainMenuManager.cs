@@ -12,7 +12,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(gameScene);
+        MusicPlaylist.FadeOut(() => SceneManager.LoadScene(gameScene));
     }
 
     public void Options()

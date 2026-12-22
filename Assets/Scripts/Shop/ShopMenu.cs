@@ -39,6 +39,7 @@ public class ShopMenu : MonoBehaviour
 
     [Header("Son (optionnel)")]
     [SerializeField] private AudioSource clickSound;
+    [SerializeField] private AudioClip buySound;
 
     private int current;
     private bool showingWarning;
@@ -118,8 +119,13 @@ public class ShopMenu : MonoBehaviour
         PlayClick();
         SkinInfo skin = skins[current];
 
+        bool owned = SkinWallet.IsOwned(skin.id);
         if (SkinWallet.TryBuy(skin.id, skin.price))
         {
+            if (!owned && clickSound != null && buySound != null)
+            {
+                clickSound.PlayOneShot(buySound);
+            }
             SkinWallet.SelectedSkin = skin.id;
             Refresh();
         }
@@ -136,24 +142,24 @@ public class ShopMenu : MonoBehaviour
         bool owned = SkinWallet.IsOwned(skin.id);
         bool equipped = SkinWallet.SelectedSkin == skin.id;
 
-        coinsText.text = "Pièces : <color=#FFD54A>" + SkinWallet.Coins + "</color>";
+        coinsText.text = Lang.T("Pièces : ", "Coins: ") + "<color=#FFD54A>" + SkinWallet.Coins + "</color>";
         counterText.text = (current + 1) + " / " + skins.Length;
         previewImage.sprite = skin.preview;
-        nameText.text = skin.displayName;
+        nameText.text = Lang.SkinName(skin.displayName);
 
         if (!showingWarning)
         {
-            priceText.text = owned ? "Possédé" : "<color=#FFD54A>" + skin.price + " pièces</color>";
+            priceText.text = owned ? Lang.T("Possédé", "Owned") : "<color=#FFD54A>" + skin.price + Lang.T(" pièces", " coins") + "</color>";
         }
 
-        actionLabel.text = equipped ? "ÉQUIPÉ" : owned ? "ÉQUIPER" : "ACHETER";
+        actionLabel.text = equipped ? Lang.T("ÉQUIPÉ", "EQUIPPED") : owned ? Lang.T("ÉQUIPER", "EQUIP") : Lang.T("ACHETER", "BUY");
         actionButton.interactable = !equipped;
     }
 
     private IEnumerator NotEnoughCoins()
     {
         showingWarning = true;
-        priceText.text = "<color=#FF6B6B>Pas assez de pièces !</color>";
+        priceText.text = "<color=#FF6B6B>" + Lang.T("Pas assez de pièces !", "Not enough coins!") + "</color>";
         yield return new WaitForSeconds(1.5f);
         showingWarning = false;
         Refresh();

@@ -22,6 +22,7 @@ public class CanonController : MonoBehaviour
 
     private void Fire()
     {
+        Sfx.PlayNear(Sfx.Son.Canon, canonBallSpawnPoint.position, 35f);
         GameObject ball = Instantiate(canonBallPrefab, canonBallSpawnPoint.position, canonBallSpawnPoint.rotation);
         // Le boulet sort par la bouche du canon : vrai quelle que soit la rotation ou le miroir du segment.
         Vector3 direction = canonBallSpawnPoint.position - transform.position;

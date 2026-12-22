@@ -39,6 +39,7 @@ public class Quille : MonoBehaviour
         }
 
         IsDown = true;
+        Sfx.Play(Sfx.Son.Quille, Mathf.InverseLerp(5f, 60f, playerVelocity.magnitude) * 0.7f + 0.3f);
         // Collider solide : la quille rebondit sur le tapis et ne tue plus.
         hitbox.isTrigger = false;
         body.isKinematic = false;

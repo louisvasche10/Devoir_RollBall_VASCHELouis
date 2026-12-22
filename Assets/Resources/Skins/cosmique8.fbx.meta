@@ -3,7 +3,12 @@ guid: 032571aed3b33a34481576748ce38fbd
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Contour
+    second: {fileID: 2100000, guid: 1050f9da1e29ebd469885d45ff2e8c32, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

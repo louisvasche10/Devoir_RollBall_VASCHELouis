@@ -15,7 +15,8 @@ public class GameHud : MonoBehaviour
         distanceText.text = Mathf.FloorToInt(ScoreManager.Distance) + " m";
 
         // Score en gros, pièces en dessous en plus petit et en doré.
-        scoreText.text = "Score : " + ScoreManager.Score
-            + "\n<size=65%><color=#FFD54A>Pièces : " + ScoreManager.Coins + "</color></size>";
+        string multiplier = ScoreManager.Multiplier > 1 ? " <color=#FFD54A>x" + ScoreManager.Multiplier + "</color>" : "";
+        scoreText.text = Lang.T("Score : ", "Score: ") + ScoreManager.Score + multiplier
+            + "\n<size=65%><color=#FFD54A>" + Lang.T("Pièces : ", "Coins: ") + ScoreManager.Coins + "</color></size>";
     }
 }

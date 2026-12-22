@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 // Un morceau de piste (sol + décor) construit à la main dans l'éditeur.
 // Il contient plusieurs "patterns" : des groupes d'obstacles et de pièces.
@@ -25,9 +26,32 @@ public class TrackSegment : MonoBehaviour
         get { return endPoint.position; }
     }
 
+    // Grosses boules du ciel (objets « Planete » du décor) et leur place d'origine.
+    private readonly List<Transform> skyBalls = new List<Transform>();
+    private readonly List<Vector3> skyBase = new List<Vector3>();
+
+    private void Awake()
+    {
+        foreach (Transform t in GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name == "Planete")
+            {
+                skyBalls.Add(t);
+                skyBase.Add(t.localPosition);
+            }
+        }
+    }
+
     // Choisit un nouveau pattern. withObstacles = false pour un segment calme (début de partie).
     public void Randomize(bool withObstacles)
     {
+        // Le même segment revient souvent : ses boules du ciel bougent un peu et tournent à chaque passage.
+        for (int i = 0; i < skyBalls.Count; i++)
+        {
+            skyBalls[i].localPosition = skyBase[i] + new Vector3(Random.Range(-40f, 40f), Random.Range(-30f, 30f), Random.Range(-40f, 40f));
+            skyBalls[i].localRotation = Random.rotation;
+        }
+
         foreach (GameObject pattern in patterns)
         {
             pattern.SetActive(false);

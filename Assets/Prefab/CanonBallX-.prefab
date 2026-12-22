@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: Boum ! Un boulet en pleine face
+  deathMessage: "Boulie a mang\xE9 un boulet !"
 --- !u!1 &7094374760232285067
 GameObject:
   m_ObjectHideFlags: 0

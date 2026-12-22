@@ -15,8 +15,7 @@ public class ResetEcoleButton : MonoBehaviour
 
     private void ResetEcole()
     {
-        PlayerPrefs.DeleteKey(TutoPath.DoneKey);
-        PlayerPrefs.Save();
-        label.text = "C'est noté !";
+        TutoPath.SetDone(false);
+        label.text = Lang.T("C'est noté !", "Got it!");
     }
 }

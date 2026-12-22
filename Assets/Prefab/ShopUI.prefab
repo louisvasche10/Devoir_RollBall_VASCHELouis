@@ -268,6 +268,7 @@ GameObject:
   - component: {fileID: 7771164182466998248}
   - component: {fileID: 984039735507239528}
   - component: {fileID: 1314506613330221032}
+  - component: {fileID: 5589992341209852248}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -394,6 +395,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5589992341209852248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2235866186318857960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &3747345948474178024
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +640,7 @@ GameObject:
   - component: {fileID: 1343251940488467944}
   - component: {fileID: 3777774216503731688}
   - component: {fileID: 6381785704932077544}
+  - component: {fileID: 1479308176594326414}
   m_Layer: 5
   m_Name: CloseButtonLabel
   m_TagString: Untagged
@@ -753,6 +767,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1479308176594326414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4563392857351989736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &4680754641387963368
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,6 +990,7 @@ MonoBehaviour:
   counterText: {fileID: 5979950326485536744}
   coinsText: {fileID: 5262441484845450216}
   clickSound: {fileID: 0}
+  buySound: {fileID: 8300000, guid: 9ae69b8357964249933cec7af8323da1, type: 3}
 --- !u!114 &7239367134514901992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1229,6 +1256,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &187540364620936032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5847757427882291176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.05
+  pressScale: 0.95
+  speed: 18
 --- !u!1 &5878593618925006824
 GameObject:
   m_ObjectHideFlags: 0
@@ -1240,6 +1282,7 @@ GameObject:
   - component: {fileID: 5686970732029049832}
   - component: {fileID: 1382283364134973672}
   - component: {fileID: 458528857891695144}
+  - component: {fileID: 3255385095063675767}
   m_Layer: 5
   m_Name: ShopButtonLabel
   m_TagString: Untagged
@@ -1366,6 +1409,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3255385095063675767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5878593618925006824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &6026944844996066280
 GameObject:
   m_ObjectHideFlags: 0
@@ -1488,6 +1543,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &364033088844702737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026944844996066280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.05
+  pressScale: 0.95
+  speed: 18
 --- !u!1 &6040620001983187944
 GameObject:
   m_ObjectHideFlags: 0
@@ -1747,6 +1817,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &501121235922842040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6257054413788513256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.05
+  pressScale: 0.95
+  speed: 18
 --- !u!1 &6764095439931422696
 GameObject:
   m_ObjectHideFlags: 0
@@ -2216,48 +2301,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &187540364620936032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5847757427882291176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hoverScale: 1.05
-  pressScale: 0.95
-  speed: 18
---- !u!114 &364033088844702737
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6026944844996066280}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hoverScale: 1.05
-  pressScale: 0.95
-  speed: 18
---- !u!114 &501121235922842040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6257054413788513256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c3e9a51b2d84f0e9a6b1c2d3e4f5a60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hoverScale: 1.05
-  pressScale: 0.95
-  speed: 18

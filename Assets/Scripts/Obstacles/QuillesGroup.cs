@@ -25,7 +25,9 @@ public class QuillesGroup : MonoBehaviour
         if (down == pins.Length)
         {
             ScoreManager.AddCoins(strikeBonus);
-            Announcer.Show("STRIKE !  +" + (strikeBonus + down), new Color(1f, 0.84f, 0.29f));
+            Sfx.Play(Sfx.Son.Strike);
+            CameraFollow.Shake(0.3f, 0.4f);
+            Announcer.Show(Lang.T("STRIKE !  +", "STRIKE!  +") + (strikeBonus + down), new Color(1f, 0.84f, 0.29f));
             return;
         }
         StartCoroutine(Domino(pin, velocity, pins));

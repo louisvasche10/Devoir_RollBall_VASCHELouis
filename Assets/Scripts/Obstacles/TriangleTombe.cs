@@ -15,6 +15,7 @@ public class TriangleTombe : MonoBehaviour
     [SerializeField] private float riseTime = 1f;
 
     private float timer;
+    private bool landed;
 
     private void OnEnable()
     {
@@ -38,10 +39,16 @@ public class TriangleTombe : MonoBehaviour
         else if ((t -= fallTime) < 0f)
         {
             Place(Mathf.Lerp(0f, height, -t / fallTime), 1f);
+            landed = false;
         }
         else if ((t -= groundTime) < 0f)
         {
             Place(0f, 1f);
+            if (!landed)
+            {
+                landed = true;
+                Sfx.PlayNear(Sfx.Son.Triangle, rack.position);
+            }
         }
         else if ((t -= riseTime) < 0f)
         {

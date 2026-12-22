@@ -25,6 +25,17 @@ public class TeleportPortal : MonoBehaviour
             return;
         }
 
+        Teleport(rb);
+    }
+
+    // Aussi appelé par PlayerBoost : en boost, la boule va si vite qu'elle peut sauter par-dessus le trigger.
+    public void Teleport(Rigidbody rb)
+    {
+        if (destination == null)
+        {
+            return;
+        }
+
         PlaySoundTeleporter();
         BoulieFace.Dizzy();
 

@@ -84,7 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "\xC9cras\xE9 par la grosse boule rouge !"
+  deathMessage: "Boulie s'est fait ratatiner !"
 --- !u!1 &7757915432971922230
 GameObject:
   m_ObjectHideFlags: 0

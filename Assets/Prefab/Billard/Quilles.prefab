@@ -71,8 +71,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
-    !</size>"
+  deathMessage: "RIP Boulie !"
 --- !u!54 &3629818489579347818
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -184,8 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
-    !</size>"
+  deathMessage: "RIP Boulie !"
 --- !u!54 &9080521796441133075
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -297,8 +295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
-    !</size>"
+  deathMessage: "RIP Boulie !"
 --- !u!54 &8218555735557686708
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -410,8 +407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
-    !</size>"
+  deathMessage: "RIP Boulie !"
 --- !u!54 &4918033364647012721
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -523,8 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c08ebef5e94b1479cfa342f813ac22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTriggerEffect
-  deathMessage: "Quille 1 \u2013 Boulie 0\n<size=60%>Fonce dedans en BOOST (Maj)
-    !</size>"
+  deathMessage: "RIP Boulie !"
 --- !u!54 &4091158913691707416
 Rigidbody:
   m_ObjectHideFlags: 0

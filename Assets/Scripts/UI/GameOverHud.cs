@@ -53,16 +53,17 @@ public class GameOverHud : MonoBehaviour
             gameHUD.SetActive(false);
         }
 
-        if (titleText != null && !string.IsNullOrEmpty(GameManager.Instance.DeathMessage))
+        if (titleText != null)
         {
-            titleText.text = GameManager.Instance.DeathMessage;
+            string message = GameManager.Instance.DeathMessage;
+            titleText.text = Lang.T(string.IsNullOrEmpty(message) ? "Partie terminée !" : message);
         }
         scoreText.text = ScoreManager.Score.ToString();
         recordText.text = GameManager.Instance.IsNewRecord
-            ? "<color=#FFD54A>Nouveau record !</color>"
-            : "Record : " + ScoreManager.BestScore;
-        statsText.text = Mathf.FloorToInt(ScoreManager.Distance) + " m   •   "
-            + "<color=#FFD54A>" + ScoreManager.Coins + " pièces</color>";
+            ? "<color=#FFD54A>" + Lang.T("Nouveau record !", "New best!") + "</color>"
+            : Lang.T("Record : ", "Best: ") + ScoreManager.BestScore;
+        statsText.text = Mathf.FloorToInt(ScoreManager.Distance) + " m, "
+            + "<color=#FFD54A>" + ScoreManager.Coins + Lang.T(" pièces", " coins") + "</color>";
 
         gameOverScreen.SetActive(true);
     }

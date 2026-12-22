@@ -13,10 +13,14 @@ public class GameManager : MonoBehaviour
     [Tooltip("Mètres sous la hauteur de départ à partir desquels le joueur est tombé : fin de partie immédiate.")]
     [SerializeField] private float fallDepth = 3f;
 
-    [Header("Accélération")]
-    [Tooltip("Vitesse du jeu atteinte au bout de 'secondsToMaxSpeed' (1 = vitesse normale).")]
-    [SerializeField] private float maxGameSpeed = 1.6f;
-    [SerializeField] private float secondsToMaxSpeed = 180f;
+    [Header("Accélération (plus on survit, plus tout va vite)")]
+    [Tooltip("Vitesse du jeu vers laquelle on tend sur une très longue course (1 = vitesse normale).")]
+    [SerializeField] private float topSpeed = 2.5f;
+    [Tooltip("Mètres pour faire 63 % du chemin vers topSpeed : ça monte vite au début puis ça plafonne.")]
+    [SerializeField] private float speedDistance = 1500f;
+    [Tooltip("Tous les combien de mètres un palier est annoncé et le multiplicateur de score monte.")]
+    [SerializeField] private float stepDistance = 500f;
+    [SerializeField] private int maxMultiplier = 10;
 
     [Header("Scènes")]
     [SerializeField] private string mainMenuScene = "MainMenu";
@@ -30,7 +34,8 @@ public class GameManager : MonoBehaviour
     private Transform player;
     private float startZ;
     private float startY;
-    private float runTime;
+    // Début de la course qui compte pour l'accélération (après le tuto).
+    private float runStartZ;
 
     private void Awake()
     {
@@ -42,6 +47,12 @@ public class GameManager : MonoBehaviour
         player = FindFirstObjectByType<PlayerMovement>().transform;
         startZ = player.position.z;
         startY = player.position.y;
+        runStartZ = startZ;
+    }
+
+    private void OnDestroy()
+    {
+        Cursor.visible = true;
     }
 
     private void Update()
@@ -51,6 +62,9 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // Pas de curseur pendant la course : il revient pour les cartes du tuto, la fin de partie et le menu.
+        Cursor.visible = TutoPath.Paused;
+
         // Arrêt du tuto : tout est figé, et l'accélération ne compte pas ce temps-là.
         if (TutoPath.Paused)
         {
@@ -58,16 +72,32 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // Tout le jeu accélère doucement (déplacements, obstacles, canons) sans toucher aux réglages du joueur.
-        runTime += Time.unscaledDeltaTime;
-        Time.timeScale = Mathf.Lerp(1f, maxGameSpeed, runTime / secondsToMaxSpeed);
+        // Pendant le tuto, la vitesse reste normale : la course commence à sa sortie.
+        if (TutoPath.Pending)
+        {
+            runStartZ = player.position.z;
+        }
 
-        ScoreManager.Distance = player.position.z - startZ;
+        // Tout le jeu accélère (déplacements, obstacles, canons) : les sauts gardent la même trajectoire.
+        float run = Mathf.Max(0f, player.position.z - runStartZ);
+        Time.timeScale = 1f + (topSpeed - 1f) * (1f - Mathf.Exp(-run / speedDistance));
+
+        // Palier : annonce et multiplicateur de score en plus.
+        int multiplier = Mathf.Min(1 + Mathf.FloorToInt(run / stepDistance), maxMultiplier);
+        if (multiplier > ScoreManager.Multiplier)
+        {
+            ScoreManager.Multiplier = multiplier;
+            Announcer.Show(Lang.T("Plus vite !", "Faster!") + "\n<size=60%>Score x" + multiplier + "</size>", new Color(1f, 0.84f, 0.29f));
+            MusicPlaylist.SpeedUp(1f + 0.02f * (multiplier - 1));
+            CameraFollow.Shake(0.15f, 0.4f);
+        }
+
+        ScoreManager.SetDistance(player.position.z - startZ);
 
         // La piste est à plat : passer sous le départ veut dire qu'on est tombé.
         if (player.position.y < startY - fallDepth)
         {
-            GameOver("Boulie a raté la table…");
+            GameOver("Boulie part flotter dans l'espace !");
         }
     }
 
@@ -83,7 +113,10 @@ public class GameManager : MonoBehaviour
         }
 
         IsGameOver = true;
+        Cursor.visible = true;
         DeathMessage = message;
+        Sfx.Play(Sfx.Son.Mort);
+        CameraFollow.Shake(0.5f, 0.5f);
         IsNewRecord = ScoreManager.SaveBestScore();
 
         // Les pièces de la partie vont dans la cagnotte de la boutique.
@@ -93,13 +126,21 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void GoToMenu()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuScene);
+        LoadScene(mainMenuScene);
+    }
+
+    // Le jeu reste figé pendant que la musique baisse.
+    private void LoadScene(string scene)
+    {
+        MusicPlaylist.FadeOut(() =>
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(scene);
+        });
     }
 }

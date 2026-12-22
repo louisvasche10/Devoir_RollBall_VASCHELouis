@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "0 m   \u2022   0 pi\xE8ces"
+  m_text: "0 m, 0 pi\xE8ces"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfee48ca1a9f0ab4a96fe300ef9e3a40, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c6a1d3e5f7b94a2e8d0c1b3a5f7e9d21, type: 2}
@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 6228862240302528157}
   - component: {fileID: 6556348580748790657}
   - component: {fileID: 5759941390846352595}
+  - component: {fileID: 7404707797999101502}
   m_Layer: 0
   m_Name: MenuKey
   m_TagString: Untagged
@@ -274,6 +275,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7404707797999101502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021762910244342488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &1963776273562975398
 GameObject:
   m_ObjectHideFlags: 0
@@ -763,6 +776,7 @@ GameObject:
   - component: {fileID: 8793075854435780497}
   - component: {fileID: 3630636985774707183}
   - component: {fileID: 398382551103750399}
+  - component: {fileID: 4481270189023203412}
   m_Layer: 0
   m_Name: RestartButtonLabel
   m_TagString: Untagged
@@ -889,6 +903,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4481270189023203412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4291193070238316745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &4387230180373630593
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,6 +1492,7 @@ GameObject:
   - component: {fileID: 3154417539854860431}
   - component: {fileID: 8541994218190371088}
   - component: {fileID: 8540439945659683142}
+  - component: {fileID: 5294668199681516821}
   m_Layer: 0
   m_Name: RestartKey
   m_TagString: Untagged
@@ -1592,6 +1619,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5294668199681516821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7239357868184515895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcd3f69c82515141b333448e9f0aaea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LangText
 --- !u!1 &7884710861093309163
 GameObject:
   m_ObjectHideFlags: 0

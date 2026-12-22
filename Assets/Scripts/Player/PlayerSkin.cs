@@ -8,11 +8,11 @@ public class PlayerSkin : MonoBehaviour
 {
     private void Awake()
     {
+        // Boulie de base (gratuite, possédée dès le début) : la boule 3 cartoon.
         string skinId = SkinWallet.SelectedSkin;
-
         if (string.IsNullOrEmpty(skinId))
         {
-            return; // Boulie de base
+            skinId = "boule03";
         }
 
         GameObject model = Resources.Load<GameObject>("Skins/" + skinId);
